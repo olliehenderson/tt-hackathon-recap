@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toucanberry Tech â AI Hackathon Recap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #22312C;
+    --cream: #F7F8F3;
+    --light-grey: #F0F0ED;
+    --green: #5FD8A3;
+    --blue: #4A6BFA;
+    --pink: #FD7D6A;
+    --yellow: #FBB116;
+    --text: #22312C;
+    --text-light: #4A5650;
+    --border: rgba(34, 49, 44, 0.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Space Grotesk', sans-serif; background: var(--cream); color: var(--text); line-height: 1.65; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .dot-pattern {
+    background-image: radial-gradient(circle, rgba(34,49,44,0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .header {
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+  }
+  .header-logo .dot { color: var(--pink); }
+  .header-tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-light);
+    background: var(--light-grey);
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .hero {
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+  }
+  .hero .subtitle {
+    font-size: 18px;
+    color: var(--text-light);
+    max-width: 640px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 28px;
+    min-width: 130px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .stat-num {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--dark);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  .section { padding: 56px 0; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .section-desc {
+    color: var(--text-light);
+    font-size: 16px;
+    max-width: 700px;
+    margin-bottom: 32px;
+    line-height: 1.65;
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 0; }
+
+  .context-block {
+    background: var(--dark);
+    border-radius: 20px;
+    padding: 40px 44px;
+    color: var(--cream);
+    margin-bottom: 0;
+  }
+  .context-block p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(247, 248, 243, 0.85);
+    max-width: 800px;
+  }
+  .context-block .lead {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  /* Prose block for editorialised sections */
+  .prose-block {
+    max-width: 720px;
+    margin-bottom: 32px;
+  }
+  .prose-block p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-light);
+    margin-bottom: 16px;
+  }
+  .prose-block p strong { color: var(--dark); font-weight: 600; }
+
+  .quote-block {
+    background: white;
+    border-left: 4px solid var(--green);
+    border-radius: 0 16px 16px 0;
+    padding: 28px 32px;
+    margin: 32px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .quote-block p { font-size: 16px; font-style: italic; color: var(--text); line-height: 1.6; }
+  .quote-block .attr { font-size: 13px; color: var(--text-light); margin-top: 10px; font-style: normal; font-weight: 500; }
+
+  /* Callout banner */
+  .callout-banner {
+    background: var(--blue);
+    border-radius: 16px;
+    padding: 28px 36px;
+    color: var(--dark);
+    margin: 32px 0;
+  }
+  .callout-banner p {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.5;
+    max-width: 700px;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .project-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateY(-1px); }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .tag-ai { background: rgba(95, 216, 163, 0.15); color: #2A8F64; }
+  .tag-data { background: rgba(74, 107, 250, 0.12); color: var(--blue); }
+  .tag-ops { background: rgba(251, 177, 22, 0.15); color: #9A6D00; }
+  .tag-security { background: rgba(253, 125, 106, 0.12); color: #C44A33; }
+  .tag-search { background: rgba(74, 107, 250, 0.12); color: var(--blue); }
+  .tag-dx { background: rgba(34, 49, 44, 0.08); color: var(--text-light); }
+  .project-card h3 { font-size: 18px; margin-bottom: 8px; font-weight: 600; color: var(--dark); }
+  .project-card .desc { color: var(--text-light); font-size: 14px; line-height: 1.6; }
+  .project-card .highlight {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--dark);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .highlight-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--yellow);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .themes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .theme-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    border-top: 3px solid var(--green);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .theme-card h3 { font-size: 17px; margin-bottom: 8px; font-weight: 600; color: var(--dark); }
+  .theme-card p { color: var(--text-light); font-size: 14px; line-height: 1.6; }
+
+  .connections { display: flex; flex-direction: column; gap: 12px; }
+  .connection {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .conn-hack { font-size: 14px; }
+  .conn-hack strong { color: var(--dark); display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .conn-arrow {
+    width: 36px;
+    height: 36px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--dark);
+    flex-shrink: 0;
+  }
+  .conn-real { font-size: 14px; }
+  .conn-real strong { color: var(--dark); display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .conn-real span { color: var(--text-light); line-height: 1.5; }
+
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .insight-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .insight-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .insight-card h4 { font-size: 16px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+  .insight-card p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+
+  .next-section {
+    background: var(--dark);
+    border-radius: 24px;
+    padding: 48px 44px;
+    color: var(--cream);
+  }
+  .next-section .section-label { color: var(--green); }
+  .next-section h2 { color: var(--cream); font-size: 36px; }
+  .next-section .section-desc { color: rgba(247,248,243,0.7); }
+
+  .next-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .next-card {
+    background: rgba(247,248,243,0.06);
+    border: 1px solid rgba(247,248,243,0.1);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .next-num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  .next-card h3 { font-size: 17px; font-weight: 600; color: var(--cream); margin-bottom: 8px; }
+  .next-card p { font-size: 14px; color: rgba(247,248,243,0.7); line-height: 1.6; }
+
+  .footer {
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  .made-with {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-light);
+  }
+  .claude-icon {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #D97757, #CB5A3C);
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: white;
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .header { padding: 16px 20px; }
+    .hero { padding: 48px 20px 40px; }
+    .hero h1 { font-size: 28px; }
+    .container { padding: 0 16px; }
+    .section { padding: 40px 0; }
+    .projects-grid, .themes-grid { grid-template-columns: 1fr; }
+    .connection { grid-template-columns: 1fr; text-align: center; }
+    .conn-arrow { margin: 0 auto; transform: rotate(90deg); }
+    .insights-grid, .next-grid { grid-template-columns: 1fr; }
+    .context-block { padding: 28px 24px; }
+    .next-section { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">Toucanberry Tech<span class="dot">.</span></div>
+  <div class="header-tag">Internal Recap</div>
+</div>
+
+<!-- HERO -->
+<div class="hero dot-pattern">
+  <div class="hero-eyebrow">AI Hackathon &middot; Away Day 9 &middot; 13 March 2026</div>
+  <h1>Fifteen Prototypes. One Day.<br>Let&rsquo;s Go.</h1>
+  <p class="subtitle">Every team. Every level. One day to build something real with AI. Here&rsquo;s what happened &mdash; and why it matters.</p>
+  <div class="hero-stats">
+    <div class="stat-pill">
+      <span class="stat-num">15</span>
+      <span class="stat-label">Prototypes</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-num">~50</span>
+      <span class="stat-label">People</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-num">1</span>
+      <span class="stat-label">Day</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Themes</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- CONTEXT -->
+<div class="section">
+  <div class="context-block dot-pattern">
+    <p class="lead">Something clicked on Friday.</p>
+    <p>Engineers, non-engineers, people who&rsquo;d never touched AI before &mdash; the whole company showed up and built working prototypes in a single day. The energy was incredible. The ideas were sharp. And the best part? This is just the beginning. We&rsquo;ve now got fifteen starting points, real momentum, and a team that&rsquo;s genuinely excited about what comes next.</p>
+  </div>
+
+  <div class="callout-banner" style="margin-top: 24px;">
+    <p>Fifteen prototypes in a day. Imagine what we do with them over the next quarter.</p>
+  </div>
+
+  <div class="quote-block" style="margin-top: 0;">
+    <p>&ldquo;Deep domain knowledge is quite hard to copy. Anyone can go and generate a new treaty app in two weeks. But understanding the intricacies and how to apply that to business problems &mdash; that&rsquo;s much more difficult, much higher barrier to entry.&rdquo;</p>
+    <div class="attr">&mdash; Directors&rsquo; Update, Away Day 9</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ALL PROJECTS -->
+<div class="section">
+  <div class="section-label">Demos</div>
+  <h2>What people built</h2>
+  <div class="prose-block">
+    <p>Fifteen projects demoed at the end of the day. Some were incredibly polished. Some were rough-and-ready proof of concepts. <strong>All of them showed what this team is capable of when you give them a day and get out of the way.</strong> The range was brilliant &mdash; from deep technical integrations to non-engineers building apps from scratch. Here&rsquo;s every single one.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <span class="tag tag-ai">AI / Data</span>
+      <h3>Databricks Natural Language Chat</h3>
+      <p class="desc">An LLM-powered interface inside Databricks. Users ask questions in plain English &mdash; the AI decides which tools to call, chains queries, compares periods, and renders charts. Data never leaves the security perimeter.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: client-side data querying without SQL dependency</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-ai">AI / Data</span>
+      <h3>AI Vendor Data Mapping</h3>
+      <p class="desc">Automates understanding of third-party data files &mdash; parses file structures, maps columns, flags format changes. Tackles one of the most tedious parts of onboarding new data integrators.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: productionise for the mapping headache we know clients face</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-data">Data Quality</span>
+      <h3>DNA Analysis &mdash; Data Quality Gate</h3>
+      <p class="desc">Validates incoming data files against historical patterns before deployment. Scores quality, flags anomalies, generates PDF reports. The upstream gatekeeper that would make every other tool trustworthy.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: the foundation layer that makes everything else trustworthy</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-ai">AI / Risk</span>
+      <h3>AI Risk Assessment</h3>
+      <p class="desc">Combines live news feeds with balance sheet data to surface emerging risks for CEO-level decision making. A concept for real-time risk radar rather than backward-looking reports.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: board-level risk intelligence paired with domain expertise</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-search">Search / LLM</span>
+      <h3>Anchorage &mdash; Contract Clause Library</h3>
+      <p class="desc">Semantic search across treaty documents. Extract clauses, compare terms, find non-standard language. Stored in a vector database with natural language querying.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: treaty intelligence for any reinsurer drowning in PDFs</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-ai">AI / Analytics</span>
+      <h3>Portfolio Intelligence Dashboard</h3>
+      <p class="desc">Charlotte built a portfolio monitoring dashboard using AI in minutes. Natural language to dashboard, live. The kind of thing that demonstrates what&rsquo;s possible in front of a client.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: live demo capability &mdash; build a dashboard while the client watches</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-dx">Developer Tools</span>
+      <h3>Azure Log Query Tool</h3>
+      <p class="desc">MCP server that queries Azure logs using natural language instead of KQL. Diagnoses pipeline failures, finds root causes, summarises incidents, and posts findings to Slack.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: deploy internally &mdash; make ourselves faster first</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-security">Security</span>
+      <h3>Guardian &mdash; Security Scanner</h3>
+      <p class="desc">Pre-commit hook that scans code for security vulnerabilities before it reaches the repository. Bobby&rsquo;s team ran it on our own products and found plenty. Which is exactly the point.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: run it on our own code first, then offer it to clients</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-search">Search</span>
+      <h3>Enterprise Search</h3>
+      <p class="desc">Connects Slack, Google Drive, Confluence, and Fireflies into a single searchable layer. One query finds relevant conversations, documents, and meeting notes across all systems.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: solves our own knowledge fragmentation problem too</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-ai">AI / Market</span>
+      <h3>Resignal &mdash; Live Market Risk</h3>
+      <p class="desc">Real-time market risk monitoring. Surfaces emerging exposures as they develop rather than waiting for periodic reporting cycles.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: connect to real market data feeds and validate with underwriters</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-ai">AI / News</span>
+      <h3>News Aggregator</h3>
+      <p class="desc">Automated news monitoring filtered for reinsurance-relevant signals. Surfaces stories that matter and connects them to portfolio exposure.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: sharpen the filters, then offer as client-branded intelligence feeds</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-ops">Ops / Productivity</span>
+      <h3>Gmail/Drive Project Status</h3>
+      <p class="desc">Connects Gmail and Google Drive to surface project status without manual trawling. A single view across email threads and shared documents.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: internal productivity tool we could start using immediately</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-ops">Ops / Jira</span>
+      <h3>Jira Roadmap Reimagined</h3>
+      <p class="desc">Dan Armstrong built a custom roadmap view pulling real Jira data but presenting it how senior leadership actually wants to see it &mdash; with real-time commenting.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: client-facing project views that actually get used</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-security">Auth / Platform</span>
+      <h3>OpenFGA Authorisation</h3>
+      <p class="desc">Graph-based access control. Roles assigned to groups, resources as nodes, permissions traversed via relationships. The kind of plumbing that every secure product needs.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: Blueprint infrastructure &mdash; permissions layer for every product we build</div>
+    </div>
+
+    <div class="project-card">
+      <span class="tag tag-dx">Non-Technical Build</span>
+      <h3>Peter&rsquo;s Claude Code Experiment</h3>
+      <p class="desc">Peter &mdash; not an engineer &mdash; used Claude Code to build a functional application from scratch. That&rsquo;s the kind of signal that tells you something important about where things are heading.</p>
+      <div class="highlight"><span class="highlight-dot"></span>Next step: proof that AI lowers the barrier for non-technical people to contribute</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- KEY THEMES -->
+<div class="section">
+  <div class="section-label">Themes</div>
+  <h2>Patterns that emerged</h2>
+  <p class="section-desc">Six themes surfaced across the demos. Together they paint a picture of where we&rsquo;re heading &mdash; and why it matters.</p>
+
+  <div class="themes-grid">
+    <div class="theme-card">
+      <h3>Natural language is the new interface</h3>
+      <p>Multiple teams replaced query languages (SQL, KQL) with conversational AI. The instinct is spot on &mdash; and once clients see it in action, the conversation changes completely.</p>
+    </div>
+    <div class="theme-card">
+      <h3>AI bridges technical and business</h3>
+      <p>Non-developers building tools. Business users querying data. Dashboards in minutes. The wall between technical and non-technical is coming down &mdash; and we&rsquo;re seeing it happen in real time inside our own company.</p>
+    </div>
+    <div class="theme-card">
+      <h3>Data quality is the prerequisite</h3>
+      <p>Every AI tool is only as good as the data feeding it. The DNA Analysis project made this explicit: validate at ingestion, not after contamination. This might be the most unglamorous and most important theme.</p>
+    </div>
+    <div class="theme-card">
+      <h3>Security as an enabler</h3>
+      <p>Bring the AI to the data, don&rsquo;t move data to the AI. User-level tokens. Inherited permissions. This is what makes AI deployable in regulated industries &mdash; and it&rsquo;s already baked into how our teams are building.</p>
+    </div>
+    <div class="theme-card">
+      <h3>Internal tooling matters</h3>
+      <p>Guardian, the Azure log tool, enterprise search &mdash; a significant chunk of effort went into making ourselves better. Good. We should use our own tools before we sell them to anyone else.</p>
+    </div>
+    <div class="theme-card">
+      <h3>Scripts over services</h3>
+      <p>Use AI to generate a script that does the thing, rather than having AI do the thing. The script still works when the AI is down. A maturity insight about building resilient systems that clients will actually trust.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CROSS-REFERENCES -->
+<div class="section">
+  <div class="section-label">Real-world connections</div>
+  <h2>From prototype to client problem</h2>
+  <div class="prose-block">
+    <p>Here&rsquo;s what&rsquo;s exciting: several of these prototypes map directly to problems we&rsquo;ve already encountered on real engagements. <strong>The ideas aren&rsquo;t theoretical &mdash; they&rsquo;re grounded in stuff we&rsquo;ve actually seen.</strong> That&rsquo;s a brilliant starting point for working out which ones to take further.</p>
+  </div>
+
+  <div class="connections">
+    <div class="connection">
+      <div class="conn-hack"><strong>AI Vendor Data Mapping</strong><span>Prototype: automates understanding of third-party file structures</span></div>
+      <div class="conn-arrow">&rarr;</div>
+      <div class="conn-real"><strong>Data onboarding</strong><span>Mapping Milliman, FactSet files takes weeks with knowledge trapped in people&rsquo;s heads. This could transform that process entirely.</span></div>
+    </div>
+    <div class="connection">
+      <div class="conn-hack"><strong>Databricks Chat</strong><span>Prototype: anyone can query the data lake in plain English</span></div>
+      <div class="conn-arrow">&rarr;</div>
+      <div class="conn-real"><strong>Key person dependency</strong><span>One person understands certain data flows. This opens that knowledge up to the whole team.</span></div>
+    </div>
+    <div class="connection">
+      <div class="conn-hack"><strong>DNA Analysis</strong><span>Prototype: validates incoming files against historical patterns</span></div>
+      <div class="conn-arrow">&rarr;</div>
+      <div class="conn-real"><strong>Data quality at ingestion</strong><span>SFTP files arrive with subtle changes that propagate downstream. A quality gate here catches problems before they cascade.</span></div>
+    </div>
+    <div class="connection">
+      <div class="conn-hack"><strong>Portfolio Intelligence</strong><span>Prototype: AI-generated dashboards in minutes</span></div>
+      <div class="conn-arrow">&rarr;</div>
+      <div class="conn-real"><strong>Dashboard delivery</strong><span>Excel-to-Power BI migration is the core of current client work. Live demos could completely change how we deliver this.</span></div>
+    </div>
+    <div class="connection">
+      <div class="conn-hack"><strong>Anchorage</strong><span>Prototype: semantic search across treaty documents</span></div>
+      <div class="conn-arrow">&rarr;</div>
+      <div class="conn-real"><strong>Treaty intelligence</strong><span>Treaty terms buried in PDFs, shared drives, laptops. No consistent way to know what you&rsquo;ve committed to. Massive opportunity.</span></div>
+    </div>
+    <div class="connection">
+      <div class="conn-hack"><strong>Enterprise Search</strong><span>Prototype: Slack, Drive, Confluence in one searchable layer</span></div>
+      <div class="conn-arrow">&rarr;</div>
+      <div class="conn-real"><strong>Knowledge fragmentation</strong><span>Critical information scattered across people, systems, tribal memory. We have this problem ourselves &mdash; so do our clients.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SIGNALS -->
+<div class="section">
+  <div class="section-label">Signals</div>
+  <h2>Standout moments</h2>
+  <p class="section-desc">The demos that made people sit up, the surprises that told us something, and the moments that showed what this team is really capable of.</p>
+
+  <div class="insights-grid">
+    <div class="insight-card">
+      <div class="insight-icon" style="background: rgba(74, 107, 250, 0.12);">&#x1F6E1;</div>
+      <h4>Data quality is the unsexy foundation</h4>
+      <p>DNA Analysis is the quality gate that makes all the other tools trustworthy. It might not have been the flashiest demo, but it could end up being the most important one.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon" style="background: rgba(251, 177, 22, 0.15);">&#x1F512;</div>
+      <h4>The security model works</h4>
+      <p>The Databricks tool uses the requesting user&rsquo;s own token. Data never leaves the perimeter. This is important because it means we can talk to regulated industries without the conversation dying at &ldquo;but where does the data go?&rdquo;</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon" style="background: rgba(95, 216, 163, 0.15);">&#x26A1;</div>
+      <h4>The moat isn&rsquo;t the code anymore</h4>
+      <p>Bobby built a treaty app in 15 minutes. The speed of building has changed completely. What matters now is knowing what to build &mdash; understanding the problem deeply enough that the solution actually works. That&rsquo;s our edge.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon" style="background: rgba(74, 107, 250, 0.12);">&#x1F3AE;</div>
+      <h4>The team had fun</h4>
+      <p>Reinsurance Racer happened. People laughed. Cross-team collaboration happened naturally. That energy is worth holding onto &mdash; it&rsquo;s the fuel for everything that comes next.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHAT'S NEXT â THE LOUDEST SECTION -->
+<div class="section">
+  <div class="next-section dot-pattern">
+    <div class="section-label">What happens now</div>
+    <h2>We&rsquo;ve only just got started</h2>
+    <p class="section-desc">Friday was the spark. Here&rsquo;s what we&rsquo;re doing with it.</p>
+
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="next-num">01</div>
+        <h3>Take one all the way</h3>
+        <p>Pick the strongest prototype and get it from hackathon demo to production-grade. Real data, real integrations, a real client problem. One project, end to end. That&rsquo;s the next milestone.</p>
+      </div>
+      <div class="next-card">
+        <div class="next-num">02</div>
+        <h3>Sharpen the focus</h3>
+        <p>The prototypes showed the art of the possible. Now we point them at specific problems that real clients are actually dealing with. That&rsquo;s where the value unlocks.</p>
+      </div>
+      <div class="next-card">
+        <div class="next-num">03</div>
+        <h3>Blueprint is the vehicle</h3>
+        <p>The Blueprint initiative announced that same morning is the perfect container. Repeating patterns across projects turned into reusable, demonstrable IP. These prototypes are the raw material &mdash; Blueprint is how they become products.</p>
+      </div>
+      <div class="next-card">
+        <div class="next-num">04</div>
+        <h3>Get it in front of clients</h3>
+        <p>We&rsquo;ve got client conversations coming up where we can show this work in context. Let&rsquo;s make them count &mdash; and look for every chance to do the same.</p>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top: 32px; border-left-color: var(--green); background: rgba(247,248,243,0.06);">
+      <p style="color: var(--cream);">&ldquo;We are actually experiencing it and using it ourselves. We&rsquo;re in the fortunate position of being able to walk the walk.&rdquo;</p>
+      <div class="attr" style="color: rgba(247,248,243,0.5);">&mdash; Directors&rsquo; Update, Away Day 9</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="made-with">
+    <span class="claude-icon">C</span>
+    This recap was assembled with Claude &mdash; because of course it was
+  </div>
+  <div>Toucanberry Tech<span style="color: var(--pink);">.</span> &middot; Away Day 9 &middot; 13 March 2026 &middot; London</div>
+</div>
+
+</body>
+</html>
